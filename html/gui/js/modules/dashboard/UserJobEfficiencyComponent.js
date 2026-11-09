@@ -43,7 +43,7 @@ XDMoD.Module.Dashboard.UserJobEfficiencyComponent = Ext.extend(CCR.xdmod.ui.Port
 
         this.jobStore = new Ext.data.JsonStore({
             restful: true,
-            url: '/warehouse/aggregatedata',
+            url: XDMoD.REST.url + '/warehouse/aggregatedata',
             root: 'results',
             autoLoad: true,
             baseParams: {

@@ -17,6 +17,11 @@ class StatsController extends BaseController
         $params = [
             'extjs_path' => 'gui/lib',
             'extjs_version' => 'extjs',
+            'rest_url' => sprintf(
+                '%s%s',
+                \xd_utilities\getConfiguration('rest', 'base'),
+                \xd_utilities\getConfiguration('rest', 'version')
+            )
         ];
 
         return $this->render('supremm/twig/stats.html.twig', $params);

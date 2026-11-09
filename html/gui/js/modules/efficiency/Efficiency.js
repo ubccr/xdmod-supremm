@@ -322,7 +322,7 @@ XDMoD.Module.Efficiency = Ext.extend(XDMoD.PortalModule, {
 
         // Get the analytics that will be displayed
         Ext.Ajax.request({
-            url: '/efficiency/analytics',
+            url: XDMoD.REST.url + '/efficiency/analytics',
             method: 'GET',
             callback: function (o, success, response) {
                 if (success) {
@@ -572,7 +572,7 @@ XDMoD.Module.Efficiency = Ext.extend(XDMoD.PortalModule, {
         var analyticStore = new Ext.data.JsonStore({
             storeId: 'analytic_store_' + config.analytic,
             restful: true,
-            url: '/efficiency/groupedData',
+            url: XDMoD.REST.url + '/efficiency/groupedData',
             root: 'results',
             autoLoad: true,
             baseParams: {
