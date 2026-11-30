@@ -15,8 +15,6 @@ class StatsController extends BaseController
     public function getStats(Request $request): Response
     {
         $params = [
-            'extjs_path' => 'gui/lib',
-            'extjs_version' => 'extjs',
             'rest_url' => sprintf(
                 '%s%s',
                 \xd_utilities\getConfiguration('rest', 'base'),
