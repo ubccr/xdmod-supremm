@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use XDUser;
 
+#[MgrRequired]
 #[Route('{prefix}supremm_dataflow', requirements: ['prefix' => '.*'])]
 class SupremmDataflowControllerProvider extends BaseController
 {
@@ -22,7 +23,6 @@ class SupremmDataflowControllerProvider extends BaseController
      * @param Request $request
      * @return Respnse
      */
-    #[MgrRequired]
     #[Route('/resources', methods: ['GET'])]
     public function getResources(Request $request): Response
     {
@@ -53,7 +53,6 @@ class SupremmDataflowControllerProvider extends BaseController
      * @param Request $request
      * @return Response
      */
-    #[MgrRequired]
     #[Route('/dbstats', methods: ['GET'])]
     public function getDbstats(Request $request)
     {
@@ -84,7 +83,6 @@ class SupremmDataflowControllerProvider extends BaseController
      * @param Request $request
      * @return Response
      */
-    #[MgrRequired]
     #[Route('/quality', methods: ['GET'])]
     public function getQuality(Request $request)
     {
