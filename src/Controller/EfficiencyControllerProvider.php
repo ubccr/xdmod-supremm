@@ -358,6 +358,7 @@ class EfficiencyControllerProvider extends BaseController
             $output['count'] += 1;
         }
 
+        sleep(0.5);
         return $this->json(
             array(
                 'results' => [$output],
