@@ -4,20 +4,20 @@
     <meta charset="utf-8">
     <title>Job timeseries demo</title>
     <script type="text/javascript"
-            src="/gui/lib/node_modules/@jsplumb/browser-ui/js/jsplumb.browser-ui.umd.js"></script>
-    <script type="text/javascript" src="{{ extjs_path }}/{{ extjs_version }}/adapter/ext/ext-base.js"></script>
-    <script type="text/javascript" src="{{ extjs_path }}/{{ extjs_version }}/ext-all-debug.js"></script>
+        src="{{ asset('gui/lib/node_modules/@jsplumb/browser-ui/js/jsplumb.browser-ui.umd.js') }}">
+    </script>
+    <script type="text/javascript" src="{{ asset('gui/lib/extjs/adapter/ext/ext-base.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('gui/lib/extjs/ext-all-debug.js') }}"></script>
     <script type="text/javascript">
         Ext.namespace('XDMoD.REST');
-        XDMoD.REST.token = '{{ rest_token }}';
         XDMoD.REST.url = '{{ rest_url }}';
     </script>
 
-    <script type="text/javascript" src="/gui/js/dashboard/stats.js"></script>
-    <link rel="stylesheet" href="/gui/css/dashboard/supremm/style.css" type="text/css"/>
+    <script type="text/javascript" src="{{ asset('gui/js/dashboard/supremm/stats.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('gui/css/dashboard/supremm/style.css') }}" type="text/css"/>
 </head>
 <body>
-<div id="loading"><img src="/gui/images/loading.gif"></img>Loading</div>
+<div id="loading"><img src="{{ asset('gui/images/loading.gif') }}"></img>Loading</div>
 <div>
     <form id="resourceform" action="." method="get">
         <select name="resourceid" id="resourceselect"> </select>
