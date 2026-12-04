@@ -118,6 +118,14 @@ jobs:
           name: Run Regression Tests
           command: docker exec -w $XDMOD_INSTALL_DIR xdmod ./tests/regression/runtests.sh --junit-output-dir ~/phpunit
       - run:
+          name: Copy SUPREMM playwright tests into XDMoD Playwright Tests
+          command: |
+            docker compose cp ~/project/tests/playwright/lib playwright:/root/xdmod/tests/playwright/
+            docker compose cp ~/project/tests/playwright/tests/jobViewer playwright:/root/xdmod/tests/playwright/tests/
+      - run:
+          name: Run XDMoD Playwright Tests
+          command: docker exec -w /root/xdmod/tests/playwright playwright /root/xdmod/tests/playwright/runtests.sh -j << parameters.string_os >>
+      - run:
           name: Run Destructive Tests
           command: docker exec -w $MODULE_INSTALL_DIR xdmod ./tests/integration/final_tests.sh
       - run:
