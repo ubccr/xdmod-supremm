@@ -120,8 +120,8 @@ jobs:
       - run:
           name: Copy SUPREMM playwright tests into XDMoD Playwright Tests
           command: |
-            docker compose cp ~/project/tests/playwright/lib playwright:/root/xdmod/tests/playwright/
-            docker compose cp ~/project/tests/playwright/tests/jobViewer playwright:/root/xdmod/tests/playwright/tests/
+            docker cp ~/project/tests/playwright/lib playwright:/root/xdmod/tests/playwright/
+            docker cp ~/project/tests/playwright/tests/jobViewer playwright:/root/xdmod/tests/playwright/tests/
       - run:
           name: Run XDMoD Playwright Tests
           command: docker exec -w /root/xdmod/tests/playwright playwright /root/xdmod/tests/playwright/runtests.sh -j << parameters.string_os >>
