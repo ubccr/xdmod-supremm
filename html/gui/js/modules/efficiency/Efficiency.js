@@ -324,9 +324,6 @@ XDMoD.Module.Efficiency = Ext.extend(XDMoD.PortalModule, {
         Ext.Ajax.request({
             url: XDMoD.REST.url + '/efficiency/analytics',
             method: 'GET',
-            params: {
-                token: XDMoD.REST.token
-            },
             callback: function (o, success, response) {
                 if (success) {
                     var analytics = JSON.parse(response.responseText);
