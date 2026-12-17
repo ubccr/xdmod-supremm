@@ -17,8 +17,8 @@ class StatsController extends BaseController
         $params = [
             'rest_url' => sprintf(
                 '%s%s',
-                \xd_utilities\getConfiguration('rest', 'base'),
-                \xd_utilities\getConfiguration('rest', 'version')
+                $this->portalSettings->get('rest', 'base'),
+                $this->portalSettings->get('rest', 'version')
             )
         ];
 
